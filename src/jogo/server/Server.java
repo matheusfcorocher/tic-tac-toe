@@ -12,7 +12,7 @@ public class Server extends Thread {
     private ServerView view;
     protected ServerHandler serverHandler;
     protected ClientsHandler clientsHandler;
-    private JogoVelha game;
+    private volatile JogoVelha game;
     private ServerDispatcher dispatcher;
     protected volatile boolean isRunning;
     private ResetElectionManager resetElectionManager;
@@ -62,13 +62,13 @@ public class Server extends Thread {
         return request;
     }
 
-    private void runPlayerVoteEvent(int player, boolean wantsReset) {
+    private synchronized void runPlayerVoteEvent(int player, boolean wantsReset) {
         if (this.game.isGameOver) {
             this.resetElectionManager.addVote(player, wantsReset);
         }
     }
 
-    private boolean runElectionEvent() throws IOException {
+    private synchronized boolean runElectionEvent() throws IOException {
         //call election to reset
         boolean disconnect = false;
         if (this.resetElectionManager.isReadyToCallElection()) {
@@ -88,7 +88,7 @@ public class Server extends Thread {
         return disconnect;
     }
 
-    private void runPlayerMoveEvent(int player, ClientMessage request) throws IOException {
+    private synchronized void runPlayerMoveEvent(int player, ClientMessage request) throws IOException {
         ServerMessage response = this.game.execute(player, request.getInput());
         this.dispatcher.dispatchMessageToAllClients(response);
     }
