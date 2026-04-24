@@ -22,6 +22,7 @@ public class ServerConnection {
         this.input = new BufferedReader(new InputStreamReader(socket.getInputStream()));
         this.output = new PrintWriter(this.socket.getOutputStream(), true);
         this.objectOutputStream = new ObjectOutputStream(this.socket.getOutputStream());
+        this.objectOutputStream.flush();
         this.objectInputStream = new ObjectInputStream(this.socket.getInputStream());
     }
 

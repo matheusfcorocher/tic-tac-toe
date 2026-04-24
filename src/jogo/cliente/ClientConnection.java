@@ -28,8 +28,9 @@ public class ClientConnection {
         this.socket = new Socket(serverAddress, serverPort);
         this.socket.setKeepAlive(true);
         this.output = new PrintWriter(this.socket.getOutputStream(), true);
-        this.objectInputStream = new ObjectInputStream(this.socket.getInputStream());
         this.objectOutputStream = new ObjectOutputStream(this.socket.getOutputStream());
+        this.objectOutputStream.flush();
+        this.objectInputStream = new ObjectInputStream(this.socket.getInputStream());
     }
     
     public Socket getSocket() {

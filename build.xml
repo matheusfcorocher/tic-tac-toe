@@ -70,4 +70,15 @@
     nbproject/build-impl.xml file. 
 
     -->
+    <target name="run-server" depends="compile">
+        <java classname="jogo.server.ServerView" classpath="${build.classes.dir}" fork="true">
+            <jvmarg value="-Dfile.encoding=UTF-8"/>
+        </java>
+    </target>
+
+    <target name="run-client" depends="compile">
+        <java classname="jogo.cliente.ClientView" classpath="${build.classes.dir}" fork="true">
+            <jvmarg value="-Dfile.encoding=UTF-8"/>
+        </java>
+    </target>
 </project>

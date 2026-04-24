@@ -11,11 +11,11 @@ The main requirement was to used only sockets to make communication with client 
 <dl>
   <dt>Networking</dt>
   <dd>
-    This project uses <a href="https://docs.oracle.com/javase/8/docs/api/java/net/Socket.html">Socket</a>(TCP API) from <a href="https://docs.oracle.com/javase/8/docs/api/java/net/package-summary.html">java.net</a> library.
+    This project uses <a href="https://docs.oracle.com/javase/21/docs/api/java.base/java/net/Socket.html">Socket</a>(TCP API) from <a href="https://docs.oracle.com/javase/21/docs/api/java.base/java/net/package-summary.html">java.net</a> library.
   </dd>
   <dt>Threads</dt>
   <dd>
-    Uses <a href="https://docs.oracle.com/javase/7/docs/api/java/lang/Thread.html">Thread</a> for continuos 
+    Uses <a href="https://docs.oracle.com/javase/21/docs/api/java.base/java/lang/Thread.html">Thread</a> for continuos 
     execution of GUI and communication between server and client.
   </dd>
 </dl>
@@ -24,11 +24,55 @@ The main requirement was to used only sockets to make communication with client 
 <img src="https://user-images.githubusercontent.com/56937223/204035798-132e5e29-993f-4649-8e79-a66fa29e53c5.png" width="45%"></img> 
 <img src="https://user-images.githubusercontent.com/56937223/204036086-2f4802e1-708a-4943-a3fe-414b1451900b.png" width="45%"></img> 
 
+## Requirements
+
+- [SDKMAN](https://sdkman.io/) (recommended for managing Java and Ant)
+- Java 21 LTS (Temurin)
+- Apache Ant
+
+### Installing requirements with SDKMAN
+
+```bash
+# Install SDKMAN (if not installed)
+curl -s "https://get.sdkman.io" | bash
+source "$HOME/.sdkman/bin/sdkman-init.sh"
+
+# Install Java 21 and Ant
+sdk install java 21.0.11-tem
+sdk install ant
+```
+
 ## Quick start
 
-0. You must have JDK installed(In this project I used openjdk 19.0.1). I recommend to use <a href="https://sdkman.io/">sdkman</a> for installing your JDK version. 
-1. The easy way to run this project is using <a href="https://netbeans.apache.org/">Netbeans</a> IDE because contains all standard libraries used in project.
-2. Open a terminal and choose a place to clone the repository. Use command `git clone https://github.com/matheusfcorocher/tic-tac-toe.git`
-3. Open the project with Netbeans and run two client view and server view.
-4. Start first the server and then connect clients to it.
-5. Have fun!
+1. Clone the repository:
+```bash
+git clone https://github.com/matheusfcorocher/tic-tac-toe.git
+cd tic-tac-toe
+```
+
+2. Make sure Java 21 is active:
+```bash
+sdk use java 21.0.11-tem
+```
+
+3. Open two terminal windows in the project folder.
+
+4. In the first terminal, start the server:
+```bash
+ant run-server
+```
+
+5. In the second terminal, start the client:
+```bash
+ant run-client
+```
+
+6. On the server window, click **Iniciar** to start the server.
+
+7. On the client window, enter the server address and click **Conectar**.
+
+8. Open a second client (repeat step 5) for the second player.
+
+9. Have fun!
+
+> **Note:** Always start the server before connecting clients.
