@@ -125,7 +125,7 @@ public class ServerView extends javax.swing.JFrame {
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
         try {
-            this.server.finish();
+            if (this.server != null) this.server.finish();
             this.disconnectServer();
             System.exit(0);
         } catch (Throwable t) {
@@ -135,7 +135,7 @@ public class ServerView extends javax.swing.JFrame {
 
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
         try {
-            this.server.finish();
+            if (this.server != null) this.server.finish();
             this.disconnectServer();
         } catch (Throwable t) {
             System.out.println(t.getMessage());
