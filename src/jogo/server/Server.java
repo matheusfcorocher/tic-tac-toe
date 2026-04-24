@@ -123,7 +123,7 @@ public class Server extends Thread {
                     }
                 }
                 this.clientsHandler.remove(client);
-                if (this.clientsHandler.getClients().isEmpty()) {
+                if (this.clientsHandler.isEmpty()) {
                     try {
                         this.finish();
                     } catch (Throwable ex) {
