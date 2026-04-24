@@ -87,7 +87,7 @@ public class ClientView extends javax.swing.JFrame {
             this.showWinnerMessage(response.getWinner());
             int choice = this.showResetMessage();
             ClientMessage message = new ClientMessage(this.shouldReset(choice), 0);
-            client.handler.sendMessage(message);
+            if (client != null) client.handler.sendMessage(message);
         }
     }
 
@@ -118,7 +118,7 @@ public class ClientView extends javax.swing.JFrame {
     public void disconnectClient() throws IOException {
         String message = "Você foi desconectado do Servidor.";
         this.showInformationMessage(message);
-        client.close();
+        if (client != null) client.close();
         BConnect.setEnabled(true);
         BDisconnect.setEnabled(false);
     }
@@ -505,47 +505,47 @@ public class ClientView extends javax.swing.JFrame {
 
     private void Q1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_Q1MouseClicked
         ClientMessage message = new ClientMessage(false, 1);
-        client.handler.sendMessage(message);
+        if (client != null) client.handler.sendMessage(message);
     }//GEN-LAST:event_Q1MouseClicked
 
     private void Q7MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_Q7MouseClicked
         ClientMessage message = new ClientMessage(false, 7);
-        client.handler.sendMessage(message);
+        if (client != null) client.handler.sendMessage(message);
     }//GEN-LAST:event_Q7MouseClicked
 
     private void Q8MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_Q8MouseClicked
         ClientMessage message = new ClientMessage(false, 8);
-        client.handler.sendMessage(message);
+        if (client != null) client.handler.sendMessage(message);
     }//GEN-LAST:event_Q8MouseClicked
 
     private void Q9MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_Q9MouseClicked
         ClientMessage message = new ClientMessage(false, 9);
-        client.handler.sendMessage(message);
+        if (client != null) client.handler.sendMessage(message);
     }//GEN-LAST:event_Q9MouseClicked
 
     private void Q6MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_Q6MouseClicked
         ClientMessage message = new ClientMessage(false, 6);
-        client.handler.sendMessage(message);
+        if (client != null) client.handler.sendMessage(message);
     }//GEN-LAST:event_Q6MouseClicked
 
     private void Q5MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_Q5MouseClicked
         ClientMessage message = new ClientMessage(false, 5);
-        client.handler.sendMessage(message);
+        if (client != null) client.handler.sendMessage(message);
     }//GEN-LAST:event_Q5MouseClicked
 
     private void Q4MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_Q4MouseClicked
         ClientMessage message = new ClientMessage(false, 4);
-        client.handler.sendMessage(message);
+        if (client != null) client.handler.sendMessage(message);
     }//GEN-LAST:event_Q4MouseClicked
 
     private void Q3MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_Q3MouseClicked
         ClientMessage message = new ClientMessage(false, 3);
-        client.handler.sendMessage(message);
+        if (client != null) client.handler.sendMessage(message);
     }//GEN-LAST:event_Q3MouseClicked
 
     private void Q2MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_Q2MouseClicked
         ClientMessage message = new ClientMessage(false, 2);
-        client.handler.sendMessage(message);
+        if (client != null) client.handler.sendMessage(message);
     }//GEN-LAST:event_Q2MouseClicked
 
     /**
